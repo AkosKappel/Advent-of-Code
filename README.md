@@ -4,6 +4,8 @@ My solutions to [Advent of Code](https://adventofcode.com) puzzles, written in a
 
 **[Browse them all on the dashboard](https://aoc.akoskappel.dev/)**, an advent calendar of every puzzle with links to its solution and tests.
 
+**Case study:** [akoskappel.dev/projects/advent-of-code](https://akoskappel.dev/projects/advent-of-code)
+
 **374 / 374 stars** across 8 years and 8 languages. Every solution is tested against my own input and, where the puzzle provides them, its examples.
 
 | Year | Language | Stars | Tests |
