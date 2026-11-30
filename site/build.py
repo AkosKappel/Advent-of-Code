@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
 
 YEARS = {
+    "2015": ("C", "src/{d:02}.c", "src/{d:02}.c"),
     "2017": ("Rust", "src/bin/{d:02}.rs", "src/bin/{d:02}.rs"),
     "2018": ("Go", "day{d:02}/main.go", "day{d:02}/main_test.go"),
     "2019": ("Java", "src/main/java/aoc/Day{d:02}.java", "src/test/java/aoc/Day{d:02}Test.java"),
