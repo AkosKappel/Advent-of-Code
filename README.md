@@ -6,11 +6,11 @@ My solutions to [Advent of Code](https://adventofcode.com) puzzles, written in a
 
 **Case study:** [akoskappel.dev/projects/advent-of-code](https://akoskappel.dev/projects/advent-of-code)
 
-**432 / 474 stars** across 10 years and 10 languages, with 2015 in progress. Every solution is tested against my own input and, where the puzzle provides them, its examples.
+**434 / 474 stars** across 10 years and 10 languages, with 2015 in progress. Every solution is tested against my own input and, where the puzzle provides them, its examples.
 
 | Year | Language | Stars | Tests |
 | :---: | --- | :---: | --- |
-| [2015](./2015) | <img src='./misc/c.svg' alt='' width='16' height='16' /> C | 8 ⭐ | [![2015 tests](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2015.yml/badge.svg)](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2015.yml) |
+| [2015](./2015) | <img src='./misc/c.svg' alt='' width='16' height='16' /> C | 10 ⭐ | [![2015 tests](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2015.yml/badge.svg)](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2015.yml) |
 | [2017](./2017) | <img src='./misc/rust.svg' alt='' width='16' height='16' /> Rust | 50 ⭐ | [![2017 tests](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2017.yml/badge.svg)](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2017.yml) |
 | [2018](./2018) | <img src='./misc/go.svg' alt='' width='16' height='16' /> Go | 50 ⭐ | [![2018 tests](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2018.yml/badge.svg)](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2018.yml) |
 | [2019](./2019) | <img src='./misc/java.svg' alt='' width='16' height='16' /> Java | 50 ⭐ | [![2019 tests](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2019.yml/badge.svg)](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2019.yml) |
@@ -50,7 +50,7 @@ The dashboard is generated from this README and the solution files by `site/buil
 ## Puzzles
 
 <details>
-<summary><b>2015</b> · C · 8 ⭐</summary>
+<summary><b>2015</b> · C · 10 ⭐</summary>
 
 <table>
   <tr>
@@ -72,6 +72,11 @@ The dashboard is generated from this README and the solution files by `site/buil
     <td>
       <b>Day 4</b><br>
       <a href="https://adventofcode.com/2015/day/4">The Ideal Stocking Stuffer</a><br>
+      <span>⭐⭐</span>
+    </td>
+    <td>
+      <b>Day 5</b><br>
+      <a href="https://adventofcode.com/2015/day/5">Doesn't He Have Intern-Elves For This?</a><br>
       <span>⭐⭐</span>
     </td>
   </tr>
