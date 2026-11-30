@@ -1,6 +1,6 @@
 # Advent of Code 2017 · Rust
 
-My solutions to [Advent of Code 2017](https://adventofcode.com/2017), in progress. Part of the [Advent of Code](../README.md) collection.
+My solutions to [Advent of Code 2017](https://adventofcode.com/2017), 50 of 50 stars. Part of the [Advent of Code](../README.md) collection.
 
 **Toolchain:** Rust 1.100 (see `rust-toolchain.toml`)
 

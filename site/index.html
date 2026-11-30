@@ -231,7 +231,7 @@
     const languages = years.map((y) => y.language);
 
     document.getElementById('lede').innerHTML =
-      `<strong>${totalStars} stars</strong> over ${years.length} Decembers, each year in a new language, ` +
+      `<strong>${totalStars} stars</strong> over ${years.length} Decembers. Each year I solved every puzzle in a new language, ` +
       `from ${languages[0]} in ${years[0].year} to ${languages.at(-1)} in ${years.at(-1).year}.`;
 
     // Calendar wall
