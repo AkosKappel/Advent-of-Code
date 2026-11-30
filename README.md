@@ -6,12 +6,12 @@ My solutions to [Advent of Code](https://adventofcode.com) puzzles, written in a
 
 **Case study:** [akoskappel.dev/projects/advent-of-code](https://akoskappel.dev/projects/advent-of-code)
 
-**492 / 524 stars** across 11 years and 11 languages, with 2016 in progress. Every solution is tested against my own input and, where the puzzle provides them, its examples.
+**494 / 524 stars** across 11 years and 11 languages, with 2016 in progress. Every solution is tested against my own input and, where the puzzle provides them, its examples.
 
 | Year | Language | Stars | Tests |
 | :---: | --- | :---: | --- |
 | [2015](./2015) | <img src='./misc/c.svg' alt='' width='16' height='16' /> C | 50 ⭐ | [![2015 tests](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2015.yml/badge.svg)](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2015.yml) |
-| [2016](./2016) | <img src='./misc/cpp.svg' alt='' width='16' height='16' /> C++ | 18 ⭐ | [![2016 tests](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2016.yml/badge.svg)](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2016.yml) |
+| [2016](./2016) | <img src='./misc/cpp.svg' alt='' width='16' height='16' /> C++ | 20 ⭐ | [![2016 tests](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2016.yml/badge.svg)](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2016.yml) |
 | [2017](./2017) | <img src='./misc/rust.svg' alt='' width='16' height='16' /> Rust | 50 ⭐ | [![2017 tests](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2017.yml/badge.svg)](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2017.yml) |
 | [2018](./2018) | <img src='./misc/go.svg' alt='' width='16' height='16' /> Go | 50 ⭐ | [![2018 tests](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2018.yml/badge.svg)](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2018.yml) |
 | [2019](./2019) | <img src='./misc/java.svg' alt='' width='16' height='16' /> Java | 50 ⭐ | [![2019 tests](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2019.yml/badge.svg)](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2019.yml) |
@@ -195,7 +195,7 @@ The dashboard is generated from this README and the solution files by `site/buil
 </details>
 
 <details>
-<summary><b>2016</b> · C++ · 18 ⭐</summary>
+<summary><b>2016</b> · C++ · 20 ⭐</summary>
 
 <table>
   <tr>
@@ -244,6 +244,11 @@ The dashboard is generated from this README and the solution files by `site/buil
     <td>
       <b>Day 9</b><br>
       <a href="https://adventofcode.com/2016/day/9">Explosives in Cyberspace</a><br>
+      <span>⭐⭐</span>
+    </td>
+    <td>
+      <b>Day 10</b><br>
+      <a href="https://adventofcode.com/2016/day/10">Balance Bots</a><br>
       <span>⭐⭐</span>
     </td>
   </tr>
