@@ -30,14 +30,21 @@ help:
 build:
 	@mkdir -p build
 
-build/%: src/%.cpp $(LIB) src/*.hpp | build
-	$(CXX) $(CXXFLAGS) -o $@ $< $(LIB)
+# The shared code is compiled once per set of flags and linked into every day.
+build/aoc.o: $(LIB) src/*.hpp | build
+	$(CXX) $(CXXFLAGS) -c -o $@ $(LIB)
 
-build/%-test: src/%.cpp $(LIB) src/*.hpp | build
-	$(CXX) $(TEST_CXXFLAGS) -o $@ $< $(LIB)
+build/aoc-test.o: $(LIB) src/*.hpp | build
+	$(CXX) $(TEST_CXXFLAGS) -c -o $@ $(LIB)
 
-build/%-examples: src/%.cpp $(LIB) src/*.hpp | build
-	$(CXX) $(TEST_CXXFLAGS) -DEXAMPLES_ONLY -o $@ $< $(LIB)
+build/%: src/%.cpp build/aoc.o src/*.hpp | build
+	$(CXX) $(CXXFLAGS) -o $@ $< build/aoc.o
+
+build/%-test: src/%.cpp build/aoc-test.o src/*.hpp | build
+	$(CXX) $(TEST_CXXFLAGS) -o $@ $< build/aoc-test.o
+
+build/%-examples: src/%.cpp build/aoc-test.o src/*.hpp | build
+	$(CXX) $(TEST_CXXFLAGS) -DEXAMPLES_ONLY -o $@ $< build/aoc-test.o
 
 scaffold:
 	@test ! -e src/$(D).cpp || (echo "src/$(D).cpp already exists" && exit 1)
