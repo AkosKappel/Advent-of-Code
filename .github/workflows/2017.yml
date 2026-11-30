@@ -1,0 +1,22 @@
+name: 2017 · Rust
+
+on:
+  push:
+    branches: [main]
+    paths: ['2017/**', '.github/workflows/2017.yml']
+  pull_request:
+    paths: ['2017/**', '.github/workflows/2017.yml']
+  workflow_dispatch:
+
+jobs:
+  example-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 2017
+    steps:
+      - uses: actions/checkout@v7
+      # rustup on the runner installs the version pinned in rust-toolchain.toml.
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test example
