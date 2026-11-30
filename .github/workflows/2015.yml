@@ -1,0 +1,21 @@
+name: 2015 · C
+
+on:
+  push:
+    branches: [main]
+    paths: ['2015/**', '.github/workflows/2015.yml']
+  pull_request:
+    paths: ['2015/**', '.github/workflows/2015.yml']
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 2015
+    steps:
+      - uses: actions/checkout@v7
+      # The same clang-format version as locally, so formatting checks agree.
+      - run: pipx run clang-format==23.1.5 --dry-run --Werror src/*.c src/*.h
+      - run: make test
