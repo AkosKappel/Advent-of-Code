@@ -1,0 +1,24 @@
+name: 2016 · C++
+
+on:
+  push:
+    branches: [main]
+    paths: ['2016/**', '.github/workflows/2016.yml']
+  pull_request:
+    paths: ['2016/**', '.github/workflows/2016.yml']
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    # The runner's default g++ is too old for all of C++23.
+    env:
+      CXX: g++-14
+    defaults:
+      run:
+        working-directory: 2016
+    steps:
+      - uses: actions/checkout@v7
+      # The same clang-format version as locally, so formatting checks agree.
+      - run: pipx run clang-format==23.1.5 --dry-run --Werror src/*.cpp src/*.hpp
+      - run: make test EXAMPLES=1
