@@ -8,12 +8,12 @@ namespace {
 namespace asmb = aoc::assembunny;
 
 std::optional<long long> part_one(std::string_view input) {
-    return asmb::run(asmb::parse(input), {0, 0, 0, 0})[0];
+    return asmb::run(asmb::parse(input), {0, 0, 0, 0}).registers[0];
 }
 
 // Register c starts at 1.
 std::optional<long long> part_two(std::string_view input) {
-    return asmb::run(asmb::parse(input), {0, 0, 1, 0})[0];
+    return asmb::run(asmb::parse(input), {0, 0, 1, 0}).registers[0];
 }
 
 #ifdef TEST
