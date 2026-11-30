@@ -21,7 +21,7 @@ Downloads use [aoc-cli](https://github.com/scarvalhojr/aoc-cli) with the session
 Tests check each day's answers for my own input and, where the puzzle provides them, for its examples. They build with the address and undefined-behaviour sanitizers, so memory errors fail the run. CI runs only the example tests, because some solution tests are slow.
 
 ```bash
-make test              # every day
+make test               # every day
 make test DAY=5         # one day
 make test EXAMPLES=1    # example tests only
 make fmt-check          # formatting
