@@ -1,24 +1,6 @@
 advent_of_code::solution!(10);
 
-/// Ties the knots for `rounds` rounds over a circle of `size` marks.
-fn knot(size: usize, lengths: &[usize], rounds: usize) -> Vec<u8> {
-    let mut marks: Vec<u8> = (0..size).map(|i| i as u8).collect();
-    // Rotate the circle so the current position is always at index 0, and
-    // undo the total rotation at the end.
-    let mut offset = 0;
-    let mut skip = 0;
-    for _ in 0..rounds {
-        for &len in lengths {
-            marks[..len].reverse();
-            let step = (len + skip) % size;
-            marks.rotate_left(step);
-            offset = (offset + step) % size;
-            skip += 1;
-        }
-    }
-    marks.rotate_right(offset);
-    marks
-}
+use advent_of_code::knot_hash::{knot, knot_hash};
 
 fn checksum(input: &str, size: usize) -> Option<u64> {
     let lengths: Vec<usize> = input
@@ -35,17 +17,8 @@ pub fn part_one(input: &str) -> Option<u64> {
 }
 
 pub fn part_two(input: &str) -> Option<String> {
-    let lengths: Vec<usize> = input
-        .trim()
-        .bytes()
-        .chain([17, 31, 73, 47, 23])
-        .map(usize::from)
-        .collect();
-    let sparse = knot(256, &lengths, 64);
-    let dense = sparse
-        .chunks(16)
-        .map(|block| block.iter().fold(0, |a, b| a ^ b));
-    Some(dense.map(|byte| format!("{byte:02x}")).collect())
+    let hash = knot_hash(input.trim());
+    Some(hash.iter().map(|byte| format!("{byte:02x}")).collect())
 }
 
 #[cfg(test)]
