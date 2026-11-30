@@ -6,10 +6,11 @@ My solutions to [Advent of Code](https://adventofcode.com) puzzles, written in a
 
 **Case study:** [akoskappel.dev/projects/advent-of-code](https://akoskappel.dev/projects/advent-of-code)
 
-**374 / 374 stars** across 8 years and 8 languages. Every solution is tested against my own input and, where the puzzle provides them, its examples.
+**375 / 424 stars** across 9 years and 9 languages, with 2017 in progress. Every solution is tested against my own input and, where the puzzle provides them, its examples.
 
 | Year | Language | Stars | Tests |
 | :---: | --- | :---: | --- |
+| [2017](./2017) | <img src='./misc/rust.svg' alt='' width='16' height='16' /> Rust | 1 ⭐ | [![2017 tests](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2017.yml/badge.svg)](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2017.yml) |
 | [2018](./2018) | <img src='./misc/go.svg' alt='' width='16' height='16' /> Go | 50 ⭐ | [![2018 tests](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2018.yml/badge.svg)](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2018.yml) |
 | [2019](./2019) | <img src='./misc/java.svg' alt='' width='16' height='16' /> Java | 50 ⭐ | [![2019 tests](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2019.yml/badge.svg)](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2019.yml) |
 | [2020](./2020) | <img src='./misc/kotlin.svg' alt='' width='16' height='16' /> Kotlin | 50 ⭐ | [![2020 tests](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2020.yml/badge.svg)](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2020.yml) |
@@ -30,6 +31,7 @@ From inside a year's folder, run all tests with the project's usual test command
 
 | Year | Example tests only |
 | :---: | --- |
+| 2017 | `cargo test example` |
 | 2018 | `go test ./... -run //Example` |
 | 2019 | `mvn test -Dtest='*Test*#testExample*'` |
 | 2020 | `./gradlew test --tests '*example*'` |
@@ -44,6 +46,21 @@ From inside a year's folder, run all tests with the project's usual test command
 The dashboard is generated from this README and the solution files by `site/build.py`, and GitHub Actions deploys it on every push to `main`. To build it locally, run `python3 site/build.py` and open `_site/index.html`.
 
 ## Puzzles
+
+<details>
+<summary><b>2017</b> · Rust · 1 ⭐</summary>
+
+<table>
+  <tr>
+    <td>
+      <b>Day 1</b><br>
+      <a href="https://adventofcode.com/2017/day/1">Inverse Captcha</a><br>
+      <span>⭐</span>
+    </td>
+  </tr>
+</table>
+
+</details>
 
 <details>
 <summary><b>2018</b> · Go · 50 ⭐</summary>

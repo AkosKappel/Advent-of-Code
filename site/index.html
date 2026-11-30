@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Advent of Code · Ákos Kappel</title>
-  <meta name="description" content="Every Advent of Code puzzle from 2018 to 2025, solved in a different language each year.">
+  <meta name="description" content="Every Advent of Code puzzle from 2017 to 2025, solved in a different language each year.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f4c95d' d='M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7.3L12 17.8 5.8 21.5l1.6-7.3L2 9.5l7.1-.6z'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,6 +28,7 @@
       --javascript: #f1e05a;
       --csharp: #47b85a;
       --elixir: #b07fd6;
+      --rust: #dea584;
     }
     @media (prefers-color-scheme: light) {
       :root {
@@ -48,6 +49,7 @@
         --javascript: #c9b400;
         --csharp: #178600;
         --elixir: #6e4a7e;
+        --rust: #a35a1f;
       }
     }
 
@@ -212,7 +214,7 @@
     const DATA = /*DATA*/null;
     const REPO = 'AkosKappel/Advent-of-Code';
     const GITHUB = `https://github.com/${REPO}`;
-    const LANG_VAR = { 'Go': 'go', 'Java': 'java', 'Kotlin': 'kotlin', 'Python': 'python', 'TypeScript': 'typescript', 'JavaScript': 'javascript', 'C#': 'csharp', 'Elixir': 'elixir' };
+    const LANG_VAR = { 'Go': 'go', 'Java': 'java', 'Kotlin': 'kotlin', 'Python': 'python', 'TypeScript': 'typescript', 'JavaScript': 'javascript', 'C#': 'csharp', 'Elixir': 'elixir', 'Rust': 'rust' };
 
     const el = (tag, props = {}, ...children) => {
       const node = Object.assign(document.createElement(tag), props);
@@ -229,7 +231,7 @@
     const languages = years.map((y) => y.language);
 
     document.getElementById('lede').innerHTML =
-      `<strong>${totalStars} stars</strong> over ${years.length} Decembers. Each year I solved every puzzle in a new language, ` +
+      `<strong>${totalStars} stars</strong> over ${years.length} Decembers, each year in a new language, ` +
       `from ${languages[0]} in ${years[0].year} to ${languages.at(-1)} in ${years.at(-1).year}.`;
 
     // Calendar wall
