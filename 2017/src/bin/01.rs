@@ -1,25 +1,29 @@
 advent_of_code::solution!(1);
 
-pub fn part_one(input: &str) -> Option<u64> {
+/// Sums the digits that match the digit `offset` steps ahead in the circular list.
+fn captcha(input: &str, offset: impl Fn(usize) -> usize) -> Option<u64> {
     let digits: Vec<u64> = input
         .trim()
         .chars()
         .map(|c| c.to_digit(10).map(u64::from))
         .collect::<Option<_>>()?;
-    // The list is circular, so the last digit is compared with the first.
-    let next = digits.iter().cycle().skip(1);
+    let ahead = digits.iter().cycle().skip(offset(digits.len()));
     Some(
         digits
             .iter()
-            .zip(next)
+            .zip(ahead)
             .filter(|(a, b)| a == b)
             .map(|(a, _)| a)
             .sum(),
     )
 }
 
-pub fn part_two(_input: &str) -> Option<u64> {
-    None
+pub fn part_one(input: &str) -> Option<u64> {
+    captcha(input, |_| 1)
+}
+
+pub fn part_two(input: &str) -> Option<u64> {
+    captcha(input, |len| len / 2)
 }
 
 #[cfg(test)]
@@ -42,11 +46,15 @@ mod tests {
 
     #[test]
     fn part_two_example() {
-        assert_eq!(part_two(&read_file("examples", DAY)), None);
+        assert_eq!(part_two("1212"), Some(6));
+        assert_eq!(part_two("1221"), Some(0));
+        assert_eq!(part_two("123425"), Some(4));
+        assert_eq!(part_two("123123"), Some(12));
+        assert_eq!(part_two("12131415"), Some(4));
     }
 
     #[test]
     fn part_two_input() {
-        assert_eq!(part_two(&read_file("inputs", DAY)), None);
+        assert_eq!(part_two(&read_file("inputs", DAY)), Some(1188));
     }
 }
