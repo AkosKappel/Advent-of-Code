@@ -1,6 +1,6 @@
 # Advent of Code 2016 · C++
 
-My solutions to [Advent of Code 2016](https://adventofcode.com/2016), in progress. Part of the [Advent of Code](../README.md) collection.
+My solutions to [Advent of Code 2016](https://adventofcode.com/2016), 50 of 50 stars. Part of the [Advent of Code](../README.md) collection.
 
 **Toolchain:** C++23 with GCC (14 or newer), `make`, and clang-format 23.1.5 for formatting.
 

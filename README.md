@@ -6,7 +6,7 @@ My solutions to [Advent of Code](https://adventofcode.com) puzzles, written in a
 
 **Case study:** [akoskappel.dev/projects/advent-of-code](https://akoskappel.dev/projects/advent-of-code)
 
-**524 / 524 stars** across 11 years and 11 languages, with 2016 in progress. Every solution is tested against my own input and, where the puzzle provides them, its examples.
+**524 / 524 stars** across 11 years and 11 languages. Every solution is tested against my own input and, where the puzzle provides them, its examples.
 
 | Year | Language | Stars | Tests |
 | :---: | --- | :---: | --- |
