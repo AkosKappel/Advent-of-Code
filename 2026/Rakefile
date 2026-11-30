@@ -1,0 +1,65 @@
+# frozen_string_literal: true
+
+# Advent of Code 2026 in Ruby. Run `rake -T` for the tasks; pass the day as DAY=5.
+require 'rake/testtask'
+
+YEAR = 2026
+
+def day
+  abort 'Pass the day, like DAY=5' unless ENV['DAY']
+  Integer(ENV.fetch('DAY'), 10)
+end
+
+def padded = format('%02d', day)
+
+# aoc-cli reads the session cookie from ADVENT_OF_CODE_SESSION.
+ENV['ADVENT_OF_CODE_SESSION'] ||= ENV.fetch('ADVENT_OF_CODE_SESSION_COOKIE', nil)
+
+desc 'Create lib/dayNN.rb and its test from the templates, then download the input and puzzle'
+task :scaffold do
+  files = { 'templates/day.rb' => "lib/day#{padded}.rb", 'templates/day_test.rb' => "test/day#{padded}_test.rb" }
+  files.each_value { |path| abort "#{path} already exists" if File.exist?(path) }
+  Rake::Task[:download].invoke
+  title = File.read("data/puzzles/#{padded}.md")[/--- Day \d+: (.+?) ---/, 1] || ''
+  files.each do |template, path|
+    text = File.read(template).gsub('DAY_ID', padded).gsub('DAY_NUMBER', day.to_s).gsub('PUZZLE_TITLE', title)
+    File.write(path, text)
+    puts "Created #{path}"
+  end
+end
+
+desc 'Download the input and puzzle text again'
+task :download do
+  mkdir_p %w[data/inputs data/puzzles], verbose: false
+  sh "aoc download -q -o -y #{YEAR} -d #{day} -i data/inputs/#{padded}.txt -p data/puzzles/#{padded}.md"
+end
+
+desc 'Run both parts on the input'
+task :solve do
+  ruby '-Ilib', '-raoc', '-e', "AOC.run(#{day})"
+end
+
+desc 'Run the day and submit one part, like PART=1'
+task :submit do
+  part = ENV.fetch('PART') { abort 'Pass the part, like PART=1' }
+  output = `ruby -Ilib -raoc -e "AOC.run(#{day})"`
+  puts output
+  answer = output[/^Part #{part}: (\S+) \(/, 1]
+  abort "Part #{part} is unsolved" unless answer
+  sh 'aoc', 'submit', '-q', '-y', YEAR.to_s, '-d', day.to_s, part, answer
+end
+
+# EXAMPLES=1 runs only the example tests, which CI does because some input tests are slow.
+Rake::TestTask.new(:test) do |t|
+  t.libs << 'lib' << 'test'
+  t.test_files = FileList[ENV['DAY'] ? "test/day#{padded}_test.rb" : 'test/day*_test.rb']
+  t.options = '--name=/example/' if ENV['EXAMPLES']
+  t.warning = true
+end
+
+desc 'Check style and formatting with RuboCop'
+task :lint do
+  sh 'rubocop'
+end
+
+task default: :test

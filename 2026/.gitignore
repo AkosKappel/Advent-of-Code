@@ -1,0 +1,3 @@
+# Advent of Code: inputs are committed like in the other years, puzzle texts are not.
+data/puzzles/*
+!data/puzzles/.keep
