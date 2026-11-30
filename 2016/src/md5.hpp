@@ -43,7 +43,7 @@ inline void process_block(std::array<uint32_t, 4> &state, const uint8_t *block) 
         m[i] = uint32_t{block[i * 4]} | uint32_t{block[i * 4 + 1]} << 8 |
                uint32_t{block[i * 4 + 2]} << 16 | uint32_t{block[i * 4 + 3]} << 24;
     }
-    auto [a, b, c, d] = state;
+    uint32_t a = state[0], b = state[1], c = state[2], d = state[3];
     // One step: mix in the round function's value `f`, then rotate the registers.
     auto step = [&](int i, uint32_t f) {
         f += a + K[i] + m[INDEX[i]];
@@ -100,15 +100,18 @@ inline std::array<uint8_t, 16> md5(std::string_view data) {
     return digest;
 }
 
-// The digest as 32 lowercase hex digits.
-inline std::string md5_hex(std::string_view data) {
+// Writes the digest as 32 lowercase hex digits to `out`.
+inline void to_hex(const std::array<uint8_t, 16> &digest, char *out) {
     constexpr std::string_view DIGITS = "0123456789abcdef";
-    std::string hex(32, ' ');
-    auto digest = md5(data);
     for (int i = 0; i < 16; i++) {
-        hex[2 * i] = DIGITS[digest[i] >> 4];
-        hex[2 * i + 1] = DIGITS[digest[i] & 15];
+        out[2 * i] = DIGITS[digest[i] >> 4];
+        out[2 * i + 1] = DIGITS[digest[i] & 15];
     }
+}
+
+inline std::string md5_hex(std::string_view data) {
+    std::string hex(32, ' ');
+    to_hex(md5(data), hex.data());
     return hex;
 }
 
