@@ -39,7 +39,11 @@ void aoc_print_number(int part, long long answer, double ms) {
 }
 
 void aoc_print_text(int part, const char *answer, double ms) {
-    printf("Part %d: %s (%.3f ms)\n", part, answer ? answer : "unsolved", ms);
+    if (!answer) {
+        printf("Part %d: unsolved\n", part);
+    } else {
+        printf("Part %d: %s (%.3f ms)\n", part, answer, ms);
+    }
 }
 
 void aoc_check_number(const char *file, int line, const char *expr, long long actual,
