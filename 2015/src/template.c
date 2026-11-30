@@ -12,11 +12,13 @@ static long long part_two(const char *input) {
 }
 
 #ifdef TEST
-static void test(void) {
-    char *input = read_file("inputs", DAY);
+static void test_examples(void) {
+    // Checks against the puzzle's examples go here.
+}
+
+static void test_input(const char *input) {
     CHECK(part_one(input), UNSOLVED);
     CHECK(part_two(input), UNSOLVED);
-    free(input);
 }
 #endif
 

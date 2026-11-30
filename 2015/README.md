@@ -4,7 +4,7 @@ My solutions to [Advent of Code 2015](https://adventofcode.com/2015), in progres
 
 **Toolchain:** C23 with GCC, `make`, and clang-format 23.1.5 for formatting.
 
-Solutions live in `src/`, one file per day with its tests. `src/aoc.h` holds the shared runner and test helpers. Inputs are in `data/inputs/` and puzzle examples in `data/examples/`.
+Solutions live in `src/`, one file per day with its tests. `src/aoc.h` holds the shared runner and test helpers, and `src/md5.c` the MD5 that some puzzles need. Inputs are in `data/inputs/` and puzzle examples in `data/examples/`.
 
 ## Run a day
 
@@ -18,10 +18,11 @@ Downloads use [aoc-cli](https://github.com/scarvalhojr/aoc-cli) with the session
 
 ## Tests
 
-Tests check each day's answers for my own input and, where the puzzle provides them, for its examples. They build with the address and undefined-behaviour sanitizers, so memory errors fail the run. CI runs all of them, because C solutions are fast.
+Tests check each day's answers for my own input and, where the puzzle provides them, for its examples. They build with the address and undefined-behaviour sanitizers, so memory errors fail the run. CI runs only the example tests, because some solution tests are slow.
 
 ```bash
-make test           # every day
-make test DAY=5     # one day
-make fmt-check      # formatting
+make test              # every day
+make test DAY=5         # one day
+make test EXAMPLES=1    # example tests only
+make fmt-check          # formatting
 ```

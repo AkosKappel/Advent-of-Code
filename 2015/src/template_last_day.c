@@ -7,11 +7,11 @@ static long long part_one(const char *input) {
 }
 
 #ifdef TEST
-static void test(void) {
-    char *input = read_file("inputs", DAY);
-    CHECK(part_one(input), UNSOLVED);
-    free(input);
+static void test_examples(void) {
+    // Checks against the puzzle's examples go here.
 }
+
+static void test_input(const char *input) { CHECK(part_one(input), UNSOLVED); }
 #endif
 
 AOC_MAIN_PART_ONE

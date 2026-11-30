@@ -39,16 +39,16 @@ static long long ribbon(long long a, long long b, long long c) { return 2 * (a +
 static long long part_two(const char *input) { return total(input, ribbon); }
 
 #ifdef TEST
-static void test(void) {
+static void test_examples(void) {
     CHECK(part_one("2x3x4"), 58);
     CHECK(part_one("1x1x10"), 43);
     CHECK(part_two("2x3x4"), 34);
     CHECK(part_two("1x1x10"), 14);
+}
 
-    char *input = read_file("inputs", DAY);
+static void test_input(const char *input) {
     CHECK(part_one(input), 1598415);
     CHECK(part_two(input), 3812909);
-    free(input);
 }
 #endif
 

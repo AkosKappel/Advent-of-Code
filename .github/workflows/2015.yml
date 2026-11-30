@@ -18,4 +18,4 @@ jobs:
       - uses: actions/checkout@v7
       # The same clang-format version as locally, so formatting checks agree.
       - run: pipx run clang-format==23.1.5 --dry-run --Werror src/*.c src/*.h
-      - run: make test
+      - run: make test EXAMPLES=1

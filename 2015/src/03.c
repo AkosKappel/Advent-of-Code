@@ -56,18 +56,18 @@ static long long part_one(const char *input) { return houses(input, 1); }
 static long long part_two(const char *input) { return houses(input, 2); }
 
 #ifdef TEST
-static void test(void) {
+static void test_examples(void) {
     CHECK(part_one(">"), 2);
     CHECK(part_one("^>v<"), 4);
     CHECK(part_one("^v^v^v^v^v"), 2);
     CHECK(part_two("^v"), 3);
     CHECK(part_two("^>v<"), 3);
     CHECK(part_two("^v^v^v^v^v"), 11);
+}
 
-    char *input = read_file("inputs", DAY);
+static void test_input(const char *input) {
     CHECK(part_one(input), 2572);
     CHECK(part_two(input), 2631);
-    free(input);
 }
 #endif
 

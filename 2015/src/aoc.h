@@ -1,5 +1,6 @@
 // Shared runner and test helpers. A day file defines DAY, includes this header,
-// defines part_one and part_two (and test() for test builds), and ends with
+// defines part_one and part_two (and test_examples() and test_input() for test
+// builds), and ends with
 // AOC_MAIN, or AOC_MAIN_PART_ONE on day 25.
 #ifndef AOC_H
 #define AOC_H
@@ -43,9 +44,22 @@ void aoc_check_text(const char *file, int line, const char *expr, const char *ac
         default: aoc_check_number)(__FILE__, __LINE__, #actual, actual, expected)
 
 #ifdef TEST
+// Test builds run the day's test_examples() and, unless built with EXAMPLES_ONLY,
+// its test_input() on the puzzle input.
+#ifdef EXAMPLES_ONLY
+#define AOC_TEST_INPUT() ((void)test_input)
+#else
+#define AOC_TEST_INPUT()                                                                           \
+    do {                                                                                           \
+        char *input = read_file("inputs", DAY);                                                    \
+        test_input(input);                                                                         \
+        free(input);                                                                               \
+    } while (0)
+#endif
 #define AOC_MAIN                                                                                   \
     int main(void) {                                                                               \
-        test();                                                                                    \
+        test_examples();                                                                           \
+        AOC_TEST_INPUT();                                                                          \
         printf("Day %02d: tests passed\n", DAY);                                                   \
         return 0;                                                                                  \
     }

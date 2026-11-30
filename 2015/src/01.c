@@ -21,7 +21,7 @@ static long long part_two(const char *input) {
 }
 
 #ifdef TEST
-static void test(void) {
+static void test_examples(void) {
     CHECK(part_one("(())"), 0);
     CHECK(part_one("()()"), 0);
     CHECK(part_one("((("), 3);
@@ -34,11 +34,11 @@ static void test(void) {
 
     CHECK(part_two(")"), 1);
     CHECK(part_two("()())"), 5);
+}
 
-    char *input = read_file("inputs", DAY);
+static void test_input(const char *input) {
     CHECK(part_one(input), 232);
     CHECK(part_two(input), 1783);
-    free(input);
 }
 #endif
 

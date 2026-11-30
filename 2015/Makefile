@@ -5,6 +5,8 @@ CFLAGS := -std=c2x -O2 -Wall -Wextra -Wpedantic -Werror
 # Tests also run with the address and undefined-behaviour sanitizers.
 TEST_CFLAGS := -std=c2x -O1 -g -Wall -Wextra -Wpedantic -Werror -fsanitize=address,undefined -DTEST
 
+# Shared code every day is linked with.
+LIB := src/aoc.c src/md5.c
 DAYS := $(sort $(patsubst src/%.c,%,$(wildcard src/[0-9][0-9].c)))
 # DAY=5 and DAY=05 both work.
 D = $(shell printf %02d $(DAY))
@@ -22,16 +24,20 @@ help:
 	@echo "make solve DAY=5            run both parts on the input"
 	@echo "make submit DAY=5 PART=1    run the day and submit that part's answer"
 	@echo "make test [DAY=5]           run the tests of one day or every day"
+	@echo "make test EXAMPLES=1        run only the example tests, as CI does"
 	@echo "make fmt / make fmt-check   format the code / check its formatting"
 
 build:
 	@mkdir -p build
 
-build/%: src/%.c src/aoc.c src/aoc.h | build
-	$(CC) $(CFLAGS) -o $@ $< src/aoc.c
+build/%: src/%.c $(LIB) src/*.h | build
+	$(CC) $(CFLAGS) -o $@ $< $(LIB)
 
-build/%-test: src/%.c src/aoc.c src/aoc.h | build
-	$(CC) $(TEST_CFLAGS) -o $@ $< src/aoc.c
+build/%-test: src/%.c $(LIB) src/*.h | build
+	$(CC) $(TEST_CFLAGS) -o $@ $< $(LIB)
+
+build/%-examples: src/%.c $(LIB) src/*.h | build
+	$(CC) $(TEST_CFLAGS) -DEXAMPLES_ONLY -o $@ $< $(LIB)
 
 scaffold:
 	@test ! -e src/$(D).c || (echo "src/$(D).c already exists" && exit 1)
@@ -53,13 +59,12 @@ submit: build/$(D)
 		echo "Submitting $$answer"; \
 		aoc submit -q -y 2015 -d $(N) $(PART) "$$answer"
 
-ifdef DAY
-test: build/$(D)-test
-	@./build/$(D)-test
-else
-test: $(DAYS:%=build/%-test)
-	@for day in $(DAYS); do ./build/$$day-test || exit 1; done
-endif
+# EXAMPLES=1 skips the checks on the puzzle input, which are slow on some days.
+KIND := $(if $(EXAMPLES),examples,test)
+TEST_DAYS := $(if $(DAY),$(D),$(DAYS))
+
+test: $(TEST_DAYS:%=build/%-$(KIND))
+	@for day in $(TEST_DAYS); do ./build/$$day-$(KIND) || exit 1; done
 
 fmt:
 	clang-format -i src/*.c src/*.h
