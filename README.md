@@ -6,7 +6,7 @@ My solutions to [Advent of Code](https://adventofcode.com) puzzles, written in a
 
 **Case study:** [akoskappel.dev/projects/advent-of-code](https://akoskappel.dev/projects/advent-of-code)
 
-**376 / 424 stars** across 9 years and 9 languages, with 2017 in progress. Every solution is tested against my own input and, where the puzzle provides them, its examples.
+**378 / 424 stars** across 9 years and 9 languages, with 2017 in progress. Every solution is tested against my own input and, where the puzzle provides them, its examples.
 
 | Year | Language | Stars | Tests |
 | :---: | --- | :---: | --- |
@@ -48,13 +48,18 @@ The dashboard is generated from this README and the solution files by `site/buil
 ## Puzzles
 
 <details>
-<summary><b>2017</b> · Rust · 2 ⭐</summary>
+<summary><b>2017</b> · Rust · 4 ⭐</summary>
 
 <table>
   <tr>
     <td>
       <b>Day 1</b><br>
       <a href="https://adventofcode.com/2017/day/1">Inverse Captcha</a><br>
+      <span>⭐⭐</span>
+    </td>
+    <td>
+      <b>Day 2</b><br>
+      <a href="https://adventofcode.com/2017/day/2">Corruption Checksum</a><br>
       <span>⭐⭐</span>
     </td>
   </tr>
