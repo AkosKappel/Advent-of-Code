@@ -26,6 +26,7 @@ YEARS = {
     "2023": ("JavaScript", "src/day{d}.js", "tests/day{d}.test.js"),
     "2024": ("C#", "AdventOfCode/Day{d:02}.cs", "AdventOfCode/Tests/Day{d:02}Test.cs"),
     "2025": ("Elixir", "lib/advent_of_code/day_{d:02}.ex", "test/advent_of_code/day_{d:02}_test.exs"),
+    "2026": ("Ruby", "lib/day{d:02}.rb", "test/day{d:02}_test.rb"),
 }
 
 DAY_CELL = re.compile(

@@ -31,6 +31,7 @@
       --rust: #dea584;
       --c-lang: #b8c0cc;
       --cpp: #f47fa0;
+      --ruby: #e8665e;
     }
     @media (prefers-color-scheme: light) {
       :root {
@@ -54,6 +55,7 @@
         --rust: #a35a1f;
         --c-lang: #555555;
         --cpp: #c2185b;
+        --ruby: #9b1c1c;
       }
     }
 
@@ -218,7 +220,7 @@
     const DATA = /*DATA*/null;
     const REPO = 'AkosKappel/Advent-of-Code';
     const GITHUB = `https://github.com/${REPO}`;
-    const LANG_VAR = { 'Go': 'go', 'Java': 'java', 'Kotlin': 'kotlin', 'Python': 'python', 'TypeScript': 'typescript', 'JavaScript': 'javascript', 'C#': 'csharp', 'Elixir': 'elixir', 'Rust': 'rust', 'C': 'c-lang', 'C++': 'cpp' };
+    const LANG_VAR = { 'Go': 'go', 'Java': 'java', 'Kotlin': 'kotlin', 'Python': 'python', 'TypeScript': 'typescript', 'JavaScript': 'javascript', 'C#': 'csharp', 'Elixir': 'elixir', 'Rust': 'rust', 'C': 'c-lang', 'C++': 'cpp', 'Ruby': 'ruby' };
 
     const el = (tag, props = {}, ...children) => {
       const node = Object.assign(document.createElement(tag), props);

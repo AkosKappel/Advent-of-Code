@@ -6,7 +6,7 @@ My solutions to [Advent of Code](https://adventofcode.com) puzzles, written in a
 
 **Case study:** [akoskappel.dev/projects/advent-of-code](https://akoskappel.dev/projects/advent-of-code)
 
-**524 / 524 stars** across 11 years and 11 languages. Every solution is tested against my own input and, where the puzzle provides them, its examples.
+**526 / 548 stars** across 12 years and 12 languages, with 2026 in progress. Every solution is tested against my own input and, where the puzzle provides them, its examples.
 
 | Year | Language | Stars | Tests |
 | :---: | --- | :---: | --- |
@@ -21,6 +21,7 @@ My solutions to [Advent of Code](https://adventofcode.com) puzzles, written in a
 | [2023](./2023) | <img src='./misc/javascript.svg' alt='' width='16' height='16' /> JavaScript | 50 ⭐ | [![2023 tests](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2023.yml/badge.svg)](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2023.yml) |
 | [2024](./2024) | <img src='./misc/csharp.svg' alt='' width='16' height='16' /> C# | 50 ⭐ | [![2024 tests](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2024.yml/badge.svg)](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2024.yml) |
 | [2025](./2025) | <img src='./misc/elixir.svg' alt='' width='16' height='16' /> Elixir | 24 ⭐ | [![2025 tests](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2025.yml/badge.svg)](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2025.yml) |
+| [2026](./2026) | <img src='./misc/ruby.svg' alt='' width='16' height='16' /> Ruby | 2 ⭐ | [![2026 tests](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2026.yml/badge.svg)](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2026.yml) |
 
 ## Running the tests
 
@@ -44,6 +45,7 @@ From inside a year's folder, run all tests with the project's usual test command
 | 2023 | `npx jest -t example` |
 | 2024 | `dotnet test --filter 'Name~Example'` |
 | 2025 | `mix test --only test:'test part1 example' --only test:'test part2 example'` |
+| 2026 | `bundle exec rake test EXAMPLES=1` |
 
 ## Dashboard
 
@@ -1546,6 +1548,21 @@ The dashboard is generated from this README and the solution files by `site/buil
     <td>
       <b>Day 12</b><br>
       <a href="https://adventofcode.com/2025/day/12">Christmas Tree Farm</a><br>
+      <span>⭐⭐</span>
+    </td>
+  </tr>
+</table>
+
+</details>
+
+<details>
+<summary><b>2026</b> · Ruby · 2 ⭐</summary>
+
+<table>
+  <tr>
+    <td>
+      <b>Day 1</b><br>
+      <a href="https://adventofcode.com/2026/day/1">Dusty Shed</a><br>
       <span>⭐⭐</span>
     </td>
   </tr>
