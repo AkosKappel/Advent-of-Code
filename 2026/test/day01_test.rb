@@ -33,7 +33,7 @@ class Day01Test < Minitest::Test
   end
 
   def test_part_two_example
-    assert_nil Day01.part_two(EXAMPLE)
+    assert_equal 193_050, Day01.part_two(EXAMPLE)
   end
 
   def test_part_one_input
@@ -41,6 +41,6 @@ class Day01Test < Minitest::Test
   end
 
   def test_part_two_input
-    assert_nil Day01.part_two(AOC.input(1))
+    assert_equal 226_130_328, Day01.part_two(AOC.input(1))
   end
 end
