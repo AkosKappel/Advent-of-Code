@@ -6,7 +6,7 @@ My solutions to [Advent of Code](https://adventofcode.com) puzzles, written in a
 
 **Case study:** [akoskappel.dev/projects/advent-of-code](https://akoskappel.dev/projects/advent-of-code)
 
-**540 / 548 stars** across 12 years and 12 languages, with 2026 in progress. Every solution is tested against my own input and, where the puzzle provides them, its examples.
+**542 / 548 stars** across 12 years and 12 languages, with 2026 in progress. Every solution is tested against my own input and, where the puzzle provides them, its examples.
 
 | Year | Language | Stars | Tests |
 | :---: | --- | :---: | --- |
@@ -1556,7 +1556,7 @@ The dashboard is generated from this README and the solution files by `site/buil
 </details>
 
 <details>
-<summary><b>2026</b> · Ruby · 16 ⭐</summary>
+<summary><b>2026</b> · Ruby · 18 ⭐</summary>
 
 <table>
   <tr>
@@ -1600,6 +1600,11 @@ The dashboard is generated from this README and the solution files by `site/buil
     <td>
       <b>Day 8</b><br>
       <a href="https://adventofcode.com/2026/day/8">Word Pass</a><br>
+      <span>⭐⭐</span>
+    </td>
+    <td>
+      <b>Day 9</b><br>
+      <a href="https://adventofcode.com/2026/day/9">Peaceful Parlor</a><br>
       <span>⭐⭐</span>
     </td>
   </tr>
