@@ -4,7 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Advent of Code · Ákos Kappel</title>
-  <meta name="description" content="Every Advent of Code puzzle from 2015 to 2025, solved in a different language each year.">
+  <meta name="description" content="Every Advent of Code puzzle since 2015, solved in a different programming language each year and tested in CI.">
+  <link rel="canonical" href="https://aoc.akoskappel.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aoc.akoskappel.dev/">
+  <meta property="og:title" content="Advent of Code · Ákos Kappel">
+  <meta property="og:description" content="Every Advent of Code puzzle since 2015, solved in a different programming language each year and tested in CI.">
+  <meta name="theme-color" content="#16203a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f4c95d' d='M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7.3L12 17.8 5.8 21.5l1.6-7.3L2 9.5l7.1-.6z'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -128,6 +135,9 @@
       animation-delay: var(--delay);
     }
     .door.current { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+    .door { transition: opacity 150ms ease; }
+    .wall.filtering .door:not(.match) { opacity: 0.15; }
+    .wall.filtering .door.match { border-color: var(--text); }
     .closed {
       aspect-ratio: 3 / 4;
       border: 1px dashed var(--line);
@@ -135,7 +145,20 @@
     }
     @keyframes rise { from { transform: scaleY(0); } }
 
-    .caption { color: var(--muted); font-size: 0.9375rem; margin: 0.75rem 0 0; }
+    .caption { color: var(--muted); font-size: 0.9375rem; margin: 0.75rem 0 0; max-width: 46rem; }
+
+    .finder { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-bottom: 1.25rem; }
+    .finder label { font-weight: 600; }
+    .finder input {
+      font: inherit; color: var(--text);
+      width: min(100%, 20rem);
+      padding: 0.45rem 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+    .finder input:focus-visible { outline-offset: 0; border-color: var(--gold); }
+    .finder output { color: var(--muted); font-size: 0.9375rem; }
 
     .detail {
       margin-top: 1.75rem;
@@ -151,6 +174,22 @@
     .detail .stars { color: var(--gold); letter-spacing: 0.1em; }
     .detail .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 0.75rem; }
     .detail .empty { color: var(--muted); }
+    .detail .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+    .detail .nav { display: flex; gap: 0.5rem; flex-shrink: 0; }
+    .detail button, .table-wrap button {
+      font: inherit; color: inherit; cursor: pointer;
+      background: none; border: 0; padding: 0;
+      text-decoration: underline; text-underline-offset: 0.2em;
+      text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    }
+    .detail button:hover, .table-wrap button:hover { text-decoration-color: currentColor; }
+    .detail .nav button {
+      text-decoration: none;
+      width: 2.25rem; height: 2.25rem;
+      border: 1px solid var(--line); border-radius: 6px;
+    }
+    .detail .nav button:hover:not(:disabled) { border-color: var(--lang); }
+    .detail .nav button:disabled { opacity: 0.35; cursor: default; }
 
     section.years { margin-top: 4rem; }
     section.years h2 { font-size: 1.75rem; font-weight: 800; margin: 0 0 1rem; }
@@ -171,19 +210,25 @@
       main { padding: 2.5rem 1rem 1.5rem; }
       .wall {
         --label: 2rem;
-        grid-template-columns: var(--label) repeat(8, minmax(0, 1fr));
+        grid-template-columns: var(--label) repeat(var(--years), minmax(0, 1fr));
+        gap: 3px;
       }
       .wall > * { grid-row: var(--c); grid-column: var(--r); }
       .day-label { align-self: center; text-align: right; padding: 0 0.5rem 0 0; }
       .year-label { padding: 0 0 0.35rem; border-left: 0; border-bottom: 3px solid var(--lang); align-items: center; }
       .year-label span { display: none; }
-      .year-label b { font-size: 0.75rem; }
-      .door, .closed { aspect-ratio: 5 / 2; }
+      .year-label b { font-size: 0; }
+      .year-label b::after { content: attr(data-short); font-size: 0.75rem; }
+      .door, .closed { aspect-ratio: 5 / 4; }
+      /* On phones the panel stays in view while scrolling the tall wall */
+      .detail { position: sticky; bottom: 0; z-index: 1; min-height: 0; padding: 1rem 1.1rem; box-shadow: 0 -0.5rem 1.5rem color-mix(in srgb, var(--bg) 85%, transparent); }
+      .detail h2 { font-size: 1.35rem; }
       .door::after { transform: scaleX(var(--fill)); transform-origin: left; }
       @keyframes rise { from { transform: scaleX(0); } }
     }
     @media (prefers-reduced-motion: reduce) {
       .door::after { animation: none; }
+      .door { transition: none; }
     }
   </style>
 </head>
@@ -194,8 +239,14 @@
       <p class="lede" id="lede"></p>
     </header>
 
+    <div class="finder" role="search">
+      <label for="find">Find a puzzle</label>
+      <input id="find" type="search" placeholder="Title, like Reindeer" autocomplete="off" spellcheck="false">
+      <output id="found" for="find" aria-live="polite"></output>
+    </div>
+
     <div class="wall" id="wall" role="group" aria-label="Puzzles by year and day" aria-describedby="caption"></div>
-    <p class="caption" id="caption">Each door is one puzzle, and the fill shows how long my solution is. Hover over a door to preview its puzzle, and click it to keep it selected. The arrow keys work too.</p>
+    <p class="caption" id="caption">Each door is one puzzle, and the fill shows how long my solution is. Hover over a door to preview its puzzle, and click it to keep it selected. The arrow keys work too. Since 2025, Advent of Code has 12 puzzles a year instead of 25.</p>
 
     <div class="detail" id="detail" aria-live="polite">
       <p class="empty">Pick a door to see the puzzle and my solution.</p>
@@ -206,7 +257,7 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Year</th><th>Language</th><th class="num">Stars</th><th class="num">Lines of code</th><th>Example tests</th></tr>
+            <tr><th>Year</th><th>Language</th><th class="num">Stars</th><th class="num">Lines of code</th><th>Longest solution</th><th>Example tests</th></tr>
           </thead>
           <tbody id="years"></tbody>
         </table>
@@ -229,12 +280,17 @@
     };
     const langColor = (language) => `var(--${LANG_VAR[language]})`;
     const place = (node, row, col) => { node.style.setProperty('--r', row); node.style.setProperty('--c', col); return node; };
+    // Advent of Code went from 25 puzzles a year to 12 in 2025
+    const puzzleCount = (year) => (Number(year) >= 2025 ? 12 : 25);
 
     const years = DATA.years;
     const allDays = years.flatMap((y) => y.days);
     const totalStars = allDays.reduce((sum, p) => sum + p.stars, 0);
     const maxLines = Math.max(...allDays.map((p) => p.lines));
     const languages = years.map((y) => y.language);
+    const longest = years.map((y) => y.days.reduce((a, b) => (b.lines > a.lines ? b : a)));
+    // Every solved door in calendar order, for the previous and next buttons
+    const order = years.flatMap((y, yi) => y.days.map((p) => ({ yi, d: p.day })));
 
     document.getElementById('lede').innerHTML =
       `<strong>${totalStars} stars</strong> over ${years.length} Decembers. Each year I solved every puzzle in a new language, ` +
@@ -242,6 +298,7 @@
 
     // Calendar wall
     const wall = document.getElementById('wall');
+    wall.style.setProperty('--years', years.length);
     const doors = [];
     wall.append(place(el('div'), 1, 1));
     for (let d = 1; d <= 25; d++) {
@@ -250,11 +307,12 @@
     years.forEach((y, yi) => {
       const label = el('a', { className: 'year-label', href: `${GITHUB}/tree/main/${y.year}` },
         el('b', { textContent: y.year }), el('span', { textContent: y.language }));
+      label.firstChild.dataset.short = `’${y.year.slice(2)}`;
       label.style.setProperty('--lang', langColor(y.language));
       wall.append(place(label, yi + 2, 1));
 
       doors[yi] = [];
-      for (let d = 1; d <= 25; d++) {
+      for (let d = 1; d <= puzzleCount(y.year); d++) {
         const puzzle = y.days.find((p) => p.day === d);
         if (!puzzle) {
           wall.append(place(el('div', { className: 'closed', ariaHidden: 'true' }), yi + 2, d + 1));
@@ -278,9 +336,15 @@
       }
     });
 
-    // Hovering previews a door, clicking keeps it selected after the pointer leaves the wall
+    // Hovering previews a door, clicking keeps it selected after the pointer leaves the wall.
+    // A selected door is also in the address, so a link like #2026-12 opens that puzzle.
     let pinned = null;
-    const pin = (yi, d) => { pinned = { yi, d }; show(yi, d); };
+    const hashFor = (yi, d) => `#${years[yi].year}-${d}`;
+    const pin = (yi, d) => {
+      pinned = { yi, d };
+      show(yi, d);
+      if (location.hash !== hashFor(yi, d)) history.replaceState(null, '', hashFor(yi, d));
+    };
     wall.addEventListener('mouseleave', () => { if (pinned) show(pinned.yi, pinned.d); });
 
     // One tab stop for the whole wall, arrow keys move between doors
@@ -312,30 +376,90 @@
 
       const y = years[yi];
       const p = y.days.find((x) => x.day === d);
+      const index = order.findIndex((o) => o.yi === yi && o.d === d);
+      const step = (offset, label, symbol) => {
+        const target = order[index + offset];
+        const button = el('button', { type: 'button', textContent: symbol, ariaLabel: label, title: label, disabled: !target });
+        if (target) button.addEventListener('click', () => pin(target.yi, target.d));
+        return button;
+      };
+      const copy = el('button', { type: 'button', textContent: 'Copy link' });
+      copy.addEventListener('click', async () => {
+        const url = `${location.origin}${location.pathname}${hashFor(yi, d)}`;
+        try {
+          await navigator.clipboard.writeText(url);
+          copy.textContent = 'Link copied';
+        } catch {
+          copy.textContent = 'Copy failed, use the address bar';
+        }
+        setTimeout(() => { copy.textContent = 'Copy link'; }, 2000);
+      });
+      const record = longest[yi] === p ? `, the longest solution of ${y.year}` : '';
+
       detail.style.setProperty('--lang', langColor(y.language));
       detail.replaceChildren(
-        el('p', { className: 'when', textContent: `${y.year}, day ${d}` }),
+        el('div', { className: 'head' },
+          el('p', { className: 'when', textContent: `${y.year}, day ${d}` }),
+          el('div', { className: 'nav' }, step(-1, 'Previous puzzle', '‹'), step(1, 'Next puzzle', '›'))),
         el('h2', { textContent: p.title }),
         el('p', {},
           el('span', { className: 'stars', textContent: '★'.repeat(p.stars), ariaLabel: `${p.stars} stars` }),
-          ` ${p.lines} lines of ${y.language}`),
+          ` ${p.lines} lines of ${y.language}${record}`),
         el('p', { className: 'links' },
           el('a', { href: `https://adventofcode.com/${y.year}/day/${d}`, textContent: 'Read the puzzle' }),
           el('a', { href: `${GITHUB}/blob/main/${p.src}`, textContent: 'View solution' }),
-          el('a', { href: `${GITHUB}/blob/main/${p.test}`, textContent: 'View tests' })),
+          el('a', { href: `${GITHUB}/blob/main/${p.test}`, textContent: 'View tests' }),
+          copy),
       );
     }
+
+    function openFromHash() {
+      const match = location.hash.match(/^#(\d{4})-(\d{1,2})$/);
+      const yi = match ? years.findIndex((y) => y.year === match[1]) : -1;
+      if (yi >= 0 && doors[yi][Number(match[2])]) pin(yi, Number(match[2]));
+    }
+    window.addEventListener('hashchange', openFromHash);
+    openFromHash();
+
+    // Search by title dims every door that does not match
+    const find = document.getElementById('find');
+    const found = document.getElementById('found');
+    find.addEventListener('input', () => {
+      const query = find.value.trim().toLowerCase();
+      let matches = 0;
+      years.forEach((y, yi) => y.days.forEach((p) => {
+        const hit = query !== '' && p.title.toLowerCase().includes(query);
+        doors[yi][p.day].classList.toggle('match', hit);
+        matches += hit;
+      }));
+      wall.classList.toggle('filtering', query !== '');
+      found.textContent = query === '' ? '' : matches === 0 ? 'No puzzle has that in its title'
+        : `${matches} ${matches === 1 ? 'puzzle' : 'puzzles'}${matches === 1 ? '' : ', press Enter for the first'}`;
+    });
+    find.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') { find.value = ''; find.dispatchEvent(new Event('input')); }
+      if (event.key !== 'Enter') return;
+      const first = order.find((o) => doors[o.yi][o.d].classList.contains('match'));
+      if (first) doors[first.yi][first.d].focus();
+    });
 
     // Year table with live CI status
     const tbody = document.getElementById('years');
     const statusLinks = {};
-    years.forEach((y) => {
+    years.forEach((y, yi) => {
       const status = el('a', { className: 'status', href: `${GITHUB}/actions/workflows/${y.year}.yml`, textContent: 'Checking' });
+      const top = longest[yi];
+      const jump = el('button', { type: 'button', textContent: `Day ${top.day}, ${top.lines} lines` });
+      jump.addEventListener('click', () => {
+        doors[yi][top.day].focus({ preventScroll: true });
+        wall.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+      });
       const row = el('tr', {},
         el('td', {}, el('a', { href: `${GITHUB}/tree/main/${y.year}`, textContent: y.year })),
         el('td', {}, el('span', { className: 'swatch' }), y.language),
         el('td', { className: 'num', textContent: y.days.reduce((s, p) => s + p.stars, 0) }),
         el('td', { className: 'num', textContent: y.days.reduce((s, p) => s + p.lines, 0).toLocaleString('en') }),
+        el('td', {}, jump),
         el('td', {}, status));
       row.style.setProperty('--lang', langColor(y.language));
       tbody.append(row);
@@ -343,20 +467,37 @@
     });
     loadStatuses();
 
-    // One request for all years: unauthenticated API calls allow 60 per hour
+    // Unauthenticated API calls allow 60 per hour, so the latest runs of all workflows come in one
+    // request, years missing from it get one request each, and the result is kept for ten minutes.
     async function loadStatuses() {
-      let runs;
-      try {
-        const response = await fetch(`https://api.github.com/repos/${REPO}/actions/runs?branch=main&per_page=100`);
+      const cached = JSON.parse(sessionStorage.getItem('ci') ?? 'null');
+      const runs = cached && Date.now() - cached.at < 600_000 ? cached.runs : await fetchRuns();
+      if (runs && runs !== cached?.runs) sessionStorage.setItem('ci', JSON.stringify({ at: Date.now(), runs }));
+      for (const [year, node] of Object.entries(statusLinks)) showStatus(node, runs?.[year], runs === null);
+    }
+
+    async function fetchRuns() {
+      const get = async (url) => {
+        const response = await fetch(`https://api.github.com/repos/${REPO}/actions/${url}`);
         if (!response.ok) throw new Error(response.status);
-        runs = (await response.json()).workflow_runs;
-      } catch {
-        runs = null;
-      }
-      for (const [year, node] of Object.entries(statusLinks)) {
+        return (await response.json()).workflow_runs;
+      };
+      const pick = ({ status, conclusion, html_url }) => ({ status, conclusion, html_url });
+      try {
+        const runs = {};
         // Runs come newest first
-        const run = runs?.find((r) => r.path === `.github/workflows/${year}.yml`);
-        showStatus(node, run, runs === null);
+        for (const run of await get('runs?branch=main&per_page=100')) {
+          const year = run.path.match(/(\d{4})\.yml$/)?.[1];
+          if (year in statusLinks && !runs[year]) runs[year] = pick(run);
+        }
+        const missing = Object.keys(statusLinks).filter((year) => !runs[year]);
+        await Promise.all(missing.map(async (year) => {
+          const [run] = await get(`workflows/${year}.yml/runs?branch=main&per_page=1`);
+          if (run) runs[year] = pick(run);
+        }));
+        return runs;
+      } catch {
+        return null;
       }
     }
 
