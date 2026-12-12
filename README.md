@@ -6,7 +6,7 @@ My solutions to [Advent of Code](https://adventofcode.com) puzzles, written in a
 
 **Case study:** [akoskappel.dev/projects/advent-of-code](https://akoskappel.dev/projects/advent-of-code)
 
-**546 / 548 stars** across 12 years and 12 languages, with 2026 in progress. Every solution is tested against my own input and, where the puzzle provides them, its examples.
+**548 / 548 stars** across 12 years and 12 languages. Every solution is tested against my own input and, where the puzzle provides them, its examples.
 
 | Year | Language | Stars | Tests |
 | :---: | --- | :---: | --- |
@@ -21,7 +21,7 @@ My solutions to [Advent of Code](https://adventofcode.com) puzzles, written in a
 | [2023](./2023) | <img src='./misc/javascript.svg' alt='' width='16' height='16' /> JavaScript | 50 / 50 ⭐ | [![2023 tests](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2023.yml/badge.svg)](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2023.yml) |
 | [2024](./2024) | <img src='./misc/csharp.svg' alt='' width='16' height='16' /> C# | 50 / 50 ⭐ | [![2024 tests](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2024.yml/badge.svg)](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2024.yml) |
 | [2025](./2025) | <img src='./misc/elixir.svg' alt='' width='16' height='16' /> Elixir | 24 / 24 ⭐ | [![2025 tests](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2025.yml/badge.svg)](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2025.yml) |
-| [2026](./2026) | <img src='./misc/ruby.svg' alt='' width='16' height='16' /> Ruby | 22 / 24 ⭐ | [![2026 tests](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2026.yml/badge.svg)](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2026.yml) |
+| [2026](./2026) | <img src='./misc/ruby.svg' alt='' width='16' height='16' /> Ruby | 24 / 24 ⭐ | [![2026 tests](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2026.yml/badge.svg)](https://github.com/AkosKappel/Advent-of-Code/actions/workflows/2026.yml) |
 
 ## Running the tests
 
@@ -1556,7 +1556,7 @@ The dashboard is generated from this README and the solution files by `site/buil
 </details>
 
 <details>
-<summary><b>2026</b> · Ruby · 22 ⭐</summary>
+<summary><b>2026</b> · Ruby · 24 ⭐</summary>
 
 <table>
   <tr>
@@ -1617,6 +1617,11 @@ The dashboard is generated from this README and the solution files by `site/buil
     <td>
       <b>Day 11</b><br>
       <a href="https://adventofcode.com/2026/day/11">Sprawling Warehouse</a><br>
+      <span>⭐⭐</span>
+    </td>
+    <td>
+      <b>Day 12</b><br>
+      <a href="https://adventofcode.com/2026/day/12">Unfathomable Workshop</a><br>
       <span>⭐⭐</span>
     </td>
   </tr>

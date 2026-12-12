@@ -1,6 +1,6 @@
 # Advent of Code 2026 · Ruby
 
-My solutions to [Advent of Code 2026](https://adventofcode.com/2026), in progress. Part of the [Advent of Code](../README.md) collection.
+My solutions to [Advent of Code 2026](https://adventofcode.com/2026). Part of the [Advent of Code](../README.md) collection.
 
 **Toolchain:** Ruby 4.0 (see `.tool-versions`) with Bundler, Rake, Minitest and RuboCop.
 
