@@ -8,9 +8,13 @@ on:
     paths: ['2016/**', '.github/workflows/2016.yml']
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     # The runner's default g++ is too old for all of C++23.
     env:
       CXX: g++-14

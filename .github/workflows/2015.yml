@@ -8,9 +8,13 @@ on:
     paths: ['2015/**', '.github/workflows/2015.yml']
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: 2015
