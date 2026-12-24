@@ -16,15 +16,23 @@ const inputFile = `${__dirname}/../input/day${day
   .toString()
   .padStart(2, '0')}.txt`;
 
-try {
-  const rawData = fs.readFileSync(inputFile, 'utf8');
-  console.log(callback(rawData));
-} catch (e) {
-  const headers = { cookie: `session=${fs.readFileSync(`${__dirname}/../cookie`)}` };
+if (fs.existsSync(inputFile)) {
+  console.log(callback(fs.readFileSync(inputFile, 'utf8')));
+} else {
+  const session = fs.readFileSync(`${__dirname}/../cookie`, 'utf8').trim();
+  const headers = {
+    cookie: `session=${session}`,
+    'user-agent': 'github.com/AkosKappel/Advent-of-Code',
+  };
   https.get(
     `https://adventofcode.com/${year}/day/${day}/input`,
     { headers },
     (res) => {
+      // Never save an error page as the input
+      if (res.statusCode !== 200) {
+        console.error(`Input download failed with status ${res.statusCode}`);
+        process.exit(1);
+      }
       let rawData = '';
       res.setEncoding('utf8');
       res.on('data', (chunk) => {

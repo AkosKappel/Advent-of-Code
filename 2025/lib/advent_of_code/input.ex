@@ -91,8 +91,7 @@ defmodule AdventOfCode.Input do
 
   defp headers,
     do: [
-      {~c"user-agent",
-       ~c"github.com/mhanberg/advent-of-code-elixir-starter by aoc@mitchellhanberg.com"},
+      {~c"user-agent", ~c"github.com/AkosKappel/Advent-of-Code"},
       {~c"cookie", String.to_charlist("session=" <> Keyword.get(config(), :session_cookie))}
     ]
 end
