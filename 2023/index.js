@@ -1,7 +1,6 @@
 require('dotenv').config();
 const fs = require('fs');
 const path = require('path');
-const aocLoader = require('aoc-loader');
 const { performance } = require('perf_hooks');
 
 const YEAR = 2023;
@@ -16,10 +15,27 @@ if (!DAY) {
 
 const day = require('./src/day' + DAY);
 
+// Checks the status first, so an error page is never saved as the input.
+const download = async () => {
+  const response = await fetch(
+    `https://adventofcode.com/${YEAR}/day/${DAY}/input`,
+    {
+      headers: {
+        cookie: `session=${process.env.AOC_SESSION}`,
+        'user-agent': 'github.com/AkosKappel/Advent-of-Code',
+      },
+    },
+  );
+  if (!response.ok) {
+    throw new Error(`Input download failed with status ${response.status}`);
+  }
+  return response.text();
+};
+
 const inputPath = path.join(__dirname, 'inputs', `input${DAY}.txt`);
 const input = fs.existsSync(inputPath)
   ? Promise.resolve(fs.readFileSync(inputPath, 'utf8'))
-  : aocLoader(YEAR, DAY, process.env.AOC_SESSION).then((data) => {
+  : download().then((data) => {
       fs.writeFileSync(inputPath, data);
       return data;
     });
