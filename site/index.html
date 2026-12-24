@@ -10,6 +10,11 @@
   <meta property="og:url" content="https://aoc.akoskappel.dev/">
   <meta property="og:title" content="Advent of Code · Ákos Kappel">
   <meta property="og:description" content="Every Advent of Code puzzle since 2015, solved in a different programming language each year and tested in CI.">
+  <meta property="og:image" content="https://aoc.akoskappel.dev/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A calendar wall with one door for every puzzle, colored by programming language.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#16203a" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f4c95d' d='M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7.3L12 17.8 5.8 21.5l1.6-7.3L2 9.5l7.1-.6z'/%3E%3C/svg%3E">
@@ -267,6 +272,9 @@
     <footer id="footer"></footer>
   </main>
 
+  <noscript>
+    <p style="padding: 0 1.5rem">The calendar needs JavaScript. All solutions are also <a href="https://github.com/AkosKappel/Advent-of-Code">on GitHub</a>.</p>
+  </noscript>
   <script>
     const DATA = /*DATA*/null;
     const REPO = 'AkosKappel/Advent-of-Code';
@@ -380,7 +388,12 @@
       const step = (offset, label, symbol) => {
         const target = order[index + offset];
         const button = el('button', { type: 'button', textContent: symbol, ariaLabel: label, title: label, disabled: !target });
-        if (target) button.addEventListener('click', () => pin(target.yi, target.d));
+        if (target) button.addEventListener('click', () => {
+          pin(target.yi, target.d);
+          // The panel was just rebuilt: keep the focus on the same button, or the other one at the end
+          const next = detail.querySelector(`.nav [aria-label="${label}"]`);
+          (next.disabled ? detail.querySelector('.nav button:enabled') : next).focus();
+        });
         return button;
       };
       const copy = el('button', { type: 'button', textContent: 'Copy link' });
@@ -403,7 +416,7 @@
           el('div', { className: 'nav' }, step(-1, 'Previous puzzle', '‹'), step(1, 'Next puzzle', '›'))),
         el('h2', { textContent: p.title }),
         el('p', {},
-          el('span', { className: 'stars', textContent: '★'.repeat(p.stars), ariaLabel: `${p.stars} stars` }),
+          el('span', { className: 'stars', textContent: '★'.repeat(p.stars), role: 'img', ariaLabel: p.stars === 1 ? '1 star' : `${p.stars} stars` }),
           ` ${p.lines} lines of ${y.language}${record}`),
         el('p', { className: 'links' },
           el('a', { href: `https://adventofcode.com/${y.year}/day/${d}`, textContent: 'Read the puzzle' }),

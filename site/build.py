@@ -5,8 +5,10 @@ source files. The data is embedded into index.html, so the page needs no fetch
 for it and also works when opened straight from disk.
 """
 
+import html
 import json
 import re
+import shutil
 import subprocess
 from datetime import date
 from pathlib import Path
@@ -46,11 +48,12 @@ def collect() -> list[dict]:
         day = int(day)
         src, test = src.format(d=day), test.format(d=day)
         source = ROOT / year / src
-        if not source.exists():
-            raise FileNotFoundError(f"README lists {year} day {day}, but {source} is missing")
+        for path in (source, ROOT / year / test):
+            if not path.exists():
+                raise FileNotFoundError(f"README lists {year} day {day}, but {path} is missing")
         puzzles[year].append({
             "day": day,
-            "title": title,
+            "title": html.unescape(title),
             "stars": len(stars),
             "lines": count_lines(source),
             "src": f"{year}/{src}",
@@ -76,6 +79,7 @@ def main() -> None:
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     OUT.mkdir(exist_ok=True)
     (OUT / "index.html").write_text(template.replace("/*DATA*/null", payload), encoding="utf-8")
+    shutil.copy(ROOT / "site" / "preview.png", OUT)
     print(f"Built {OUT / 'index.html'}: {sum(len(y['days']) for y in data['years'])} puzzles")
 
 
