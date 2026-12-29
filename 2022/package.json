@@ -58,6 +58,7 @@
     "lodash": "^4.17.21"
   },
   "overrides": {
+    "@tootallnate/once": "^2.0.1",
     "js-yaml": "^3.15.0"
   }
 }
